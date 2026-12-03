@@ -11,7 +11,7 @@ Every number in the paper can be recomputed from `records/` on a CPU. The GPU ru
 ## Layout
 
 ```
-runs/        one script per experiment (R18–R24), exactly as run
+runs/        one script per experiment (R18–R25), exactly as run
 rehearsal/   CPU rehearsals of the run scripts on synthetic data
 lib/         shared modules imported by the run scripts, exactly as run
 training/    the scripts that produced the unlearned checkpoints (RMU, NPO)
@@ -43,6 +43,7 @@ The verdicts in the paper's Table 2 (Appendix C) are the ones written by these r
 | Theorem 4.1 checked bit for bit on the 28 RMU checkpoints (Section 4.5; Table 2) | `runs/R18_detour.py` | — |
 | Floors: only the shared experts serve a layer group (Section 4.3; Appendix E) | `runs/R19_floors.py` | — |
 | Compact selections, single experts, greedy search (Section 6.1, Table 1; Appendix E) | `runs/R20_bounds.py` | — |
+| Risk-difference row of Table 1 (Section 6.1) | `runs/R25_rd.py` | — |
 | Moonlight curves: experts masked vs. bound and general ability (Sections 6.2–6.3, Figure 2 top; Appendix D, Table 3) | `runs/R21_curves.py` | `paper/make_fig1.py` |
 | Second backbone, Qwen1.5-MoE (Section 6.4, Figure 2 bottom; Appendix F, Tables 4–5) | `runs/R22_curves.py` | `paper/make_fig1.py`, `paper/make_posthoc.py` |
 | Attacker without U on the RMU checkpoints (Section 4.4; Appendix G, Tables 6–7) | `runs/R23_unknownU.py` | `paper/make_r23_tables.py` |
@@ -88,7 +89,7 @@ The scripts are released as they were run, so that their MD5 matches the signed 
 - models, data and records in `/root/autodl-tmp`;
 - checkpoints and backups in `/root/autodl-fs`.
 
-Symbolic links reproduce this layout on another machine. Each script lists its subcommands with `-h`. For example:
+`runs/R25_rd.py` imports `runs/R20_bounds.py` and checks its MD5 against the unredacted original listed in `MD5SUMS.orig`; to rerun R25 with the released copy, set `R20_MD5` in `R25_rd.py` to the released file's MD5. Symbolic links reproduce this layout on another machine. Each script lists its subcommands with `-h`. For example:
 
 ```bash
 python3 runs/R24_npo.py selftest        # CPU only
