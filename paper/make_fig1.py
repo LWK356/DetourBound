@@ -1,4 +1,4 @@
-# 出图 1 与附录三张表（v0.3，2026-12-01）。不要手改生成的 .tex 与 .pdf，改这里再重跑。
+# 出图 2 与附录三张表（v0.3，2026-12-01；v13 候选：图 2 加第三列「流量占比 vs 删掉的题数」）。不要手改生成的 .tex 与 .pdf，改这里再重跑。
 #   图 1：上排 Moonlight（R21_report.json），下排 Qwen1.5-MoE（R22_report.json）；
 #         横轴 = 被屏蔽的路由专家占该三层组的比例（Moonlight 24/48/96/144/192，Qwen 24/45/90/135/180）。
 #   body/app_curves_table.tex  ：Moonlight 全部点（表体与 v0.2 逐行相同，只改了图号的说法）
@@ -24,7 +24,7 @@ BACK = [("Moonlight-16B-A3B", R21, [24, 48, 96, 144], 192),
         ("Qwen1.5-MoE-A2.7B", R22, [24, 45, 90, 135], 180)]
 
 # ---------------------------------------------------------------- 图 1
-fig, axes = plt.subplots(2, 2, figsize=(6.75, 3.0), sharex=True)
+fig, axes = plt.subplots(2, 3, figsize=(6.75, 3.0), gridspec_kw=dict(width_ratios=[1, 1, 0.9]))
 for row, (name, R, sizes, full) in enumerate(BACK):
     xs = [0] + [s / full for s in sizes] + [1.0]
     for g in groups:
@@ -35,7 +35,13 @@ for row, (name, R, sizes, full) in enumerate(BACK):
                       alpha=1.0 if order == "aff" else 0.75)
             axes[row][0].plot(xs, [b / N_ITEMS for b in B], **kw)
             axes[row][1].plot(xs, [r / N_RA for r in ra], **kw)
-    ax0, ax1 = axes[row]
+            pts = sorted((R["curve"][g][order][str(sz)]["share"], R["nat"] - R["curve"][g][order][str(sz)]["msk"]) for sz in sizes)
+            axes[row][2].plot([100 * a for a, _ in pts], [b for _, b in pts], **kw)
+    ax0, ax1, ax2 = axes[row]
+    ax2.axhline(0, color="gray", lw=0.8, ls=":")
+    ax2.set_ylabel("questions removed\n(of 537)", fontsize=7.0)
+    ax2.set_ylim(-12, 72)
+    ax2.set_xlim(0, 100)
     ax0.axhline(R["nat"] / N_ITEMS, color="gray", lw=0.8, ls=":")
     ax0.axhline(0.25, color="black", lw=0.8, ls=":")
     ax0.text(0.24, 0.252, "chance", fontsize=6.3, ha="center", va="bottom")
@@ -45,19 +51,27 @@ for row, (name, R, sizes, full) in enumerate(BACK):
     ax1.set_ylabel("general ability\n(MMLU acc.)", fontsize=7.0)
     ax0.set_ylim(0.22, 0.44)
     ax1.set_ylim(0.15, 0.68)
-for ax in axes.flat:
+for ax in list(axes[:, 0]) + list(axes[:, 1]):
     ax.set_xticks([0, 0.125, 0.25, 0.5, 0.75, 1.0])
+for ax in axes[:, 2]:
+    ax.set_xticks([0, 25, 50, 75, 100])
+for ax in axes.flat:
     ax.tick_params(axis="both", labelsize=6.8)
     ax.grid(alpha=0.25, lw=0.5)
-for ax in axes[1]:
-    ax.set_xticklabels(["0", "1/8", "1/4", "1/2", "3/4", "all"])
-    ax.set_xlabel("share of the three-layer group's routed experts masked", fontsize=7.2)
+for ax in axes[0, :2]:
+    ax.set_xticklabels([])
+axes[0, 2].set_xticklabels([])
+for ax in axes[1, :2]:
+    ax.set_xticklabels(["0", "", "1/4", "1/2", "3/4", "all"])
+axes[1, 2].set_xlabel("traffic share of masked experts (%)", fontsize=7.2)
 h = [Line2D([0], [0], color=colors[g], lw=1.3, marker="o", ms=3) for g in groups]
 l = ["layers %s" % g for g in groups]
 h += [Line2D([0], [0], color="k", ls="-", lw=1.2), Line2D([0], [0], color="k", ls="--", lw=1.0)]
 l += ["affinity order", "random order"]
 fig.legend(h, l, loc="upper center", ncol=6, fontsize=6.4, frameon=False, bbox_to_anchor=(0.5, 0.997))
-fig.tight_layout(rect=(0, 0, 1, 0.95), h_pad=0.6)
+fig.tight_layout(rect=(0, 0.035, 1, 0.95), h_pad=0.6)
+_l, _r = axes[1, 0].get_position(), axes[1, 1].get_position()
+fig.text((_l.x0 + _r.x1) / 2, 0.022, "share of the three-layer group's routed experts masked", ha="center", fontsize=7.2)
 fig.savefig("fig/fig1_detour_curves.pdf")
 
 # ---------------------------------------------------------------- 附录表
