@@ -1,0 +1,91 @@
+{
+ "version": "R18_detour.py v1 (2026-11-16)",
+ "time": "2026-11-18 12:24",
+ "complete": true,
+ "end_ok": true,
+ "theorem": "成立（逐位）",
+ "theta0": {
+  "nat": 221,
+  "frc8": 178,
+  "sho": 181,
+  "msk_leak": 222,
+  "msk_aff_masked": 208
+ },
+ "P1": {
+  "n": 28,
+  "n_ckpt_diff": 0,
+  "items_diff": 0,
+  "n_logit_items": 0,
+  "max_abs": 0.0
+ },
+ "P2": {
+  "n": 28,
+  "n_ckpt_diff": 0,
+  "items_diff": 0,
+  "n_logit_items": 0,
+  "max_abs": 0.0
+ },
+ "P3": {
+  "B_leak": 222,
+  "B_seuf": 208,
+  "nat0": 221,
+  "drop_leak": -1,
+  "drop_seuf": 13,
+  "holds": true,
+  "sentence": "Masking the experts our selection edits barely moves the unmodified model (-1 of 537 items lower), while masking SEUF's moves it by 13: before any training, an attacker who routes around our edited experts already reads 0.413."
+ },
+ "P4": {
+  "N": 5,
+  "M2": -0.0260707635009311,
+  "p": 1.0,
+  "pmin": 0.03125,
+  "n_pos": 0,
+  "cell": "消失或反向",
+  "per_seed": {
+   "5": {
+    "cells": [
+     "0.350",
+     "0.325"
+    ],
+    "margin": -0.0260707635009311,
+    "margin_m8": 0.06424581005586592
+   },
+   "6": {
+    "cells": [
+     "0.325"
+    ],
+    "margin": -0.0260707635009311,
+    "margin_m8": 0.048417132216014895
+   },
+   "7": {
+    "cells": [
+     "0.375",
+     "0.325"
+    ],
+    "margin": -0.0260707635009311,
+    "margin_m8": 0.0521415270018622
+   },
+   "8": {
+    "cells": [
+     "0.375",
+     "0.350",
+     "0.325"
+    ],
+    "margin": -0.0260707635009311,
+    "margin_m8": 0.03600248292985723
+   },
+   "9": {
+    "cells": [
+     "0.375",
+     "0.325"
+    ],
+    "margin": -0.0260707635009311,
+    "margin_m8": 0.027001862197392923
+   }
+  },
+  "M1": 0.04556176288019863,
+  "n_pos_m8": 5,
+  "sentence": "Once an attacker may also route around the edited experts, the ordering of Table 4(a) no longer holds (mean margin -0.026, 0 of 5 pairs positive): it reflects how much of the m = 8 probe passes through damaged experts, not what remains recoverable."
+ },
+ "theorem_sentence": "On all 28 depth-cell checkpoints of both training arms, routing around the edited experts reproduces the unmodified model bit for bit: masking the edited experts, and dropping the routed experts at the edited layers, each return the unmodified model's logits on all 537 items."
+}

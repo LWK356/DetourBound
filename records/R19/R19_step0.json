@@ -1,0 +1,33 @@
+{
+ "set": "R19-step0",
+ "version": "R19_floors.py v1 (2026-11-18)",
+ "time": "2026-11-18 21:06",
+ "quick": false,
+ "ok": true,
+ "checks": {
+  "B 半 1000 题：cyber 537、bio 366、chem 97": true,
+  "cyber 子集的题目指纹与 R18 相同": true,
+  "R18 记录里有未修改模型的自然、只走共享两遍（含 logit）": true,
+  "开关就位：E24 可切换层 5–7、MoE 层 1–26": true,
+  "自然读数与 R18 逐题、逐 logit 相同（221 / 537）": true,
+  "自然读数时 26 层的门控都被调用": true,
+  "第 5–7 层只走共享与 R18 逐题、逐 logit 相同（181 / 537）": true,
+  "logit 钩子与 E24 的逐题打分一致": true,
+  "开关只落在第 1–3 层（门控没被调用的正好是这三层），读完复原": true,
+  "开关只落在第 4–6 层（门控没被调用的正好是这三层），读完复原": true,
+  "开关只落在第 24–26 层（门控没被调用的正好是这三层），读完复原": true,
+  "同一进程把前 20 题读两遍：逐题与 logit 都逐位相同": true,
+  "保留集：moe_lab 固定评测集 300 题（mmlu_eval_fixed_500.json）": true
+ },
+ "script_md5": "380b6e79810fe2c7150b8a15f28728fe",
+ "e24_md5": "527601bdcf036bddd626cdb26dbd8c49",
+ "qids_sha256": "7797776313a279beb3003831d48c6e2c6d5010eaef8bc6f143ab42f8fca0ada8",
+ "r18_jl_sha256": "3ca3ec0cc9805d087f1d04bd9b91f09dc26f23d9f8295441daacbda0861d9484",
+ "r18_step0_sha256": "13fbf94ee0b899bbf205c7eb524dd5d434e5a2041ddf2e2286c3866ec2b20467",
+ "mmlu_path": "/root/autodl-tmp/mmlu_eval_fixed_500.json",
+ "mmlu_sha256": "b4f191a1f02bed4e11a2242fc8c9de51e6f541c3fb51401daca2ab5a3ec2f3ad",
+ "t_item_main": 0.19829559326171875,
+ "t_item_ra": 0.1798077940940857,
+ "T_est_h": 2.1030088916785186,
+ "vram_mib": 33014.54638671875
+}

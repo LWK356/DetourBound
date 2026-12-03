@@ -1,0 +1,50 @@
+{
+ "set": "R20-step0",
+ "version": "R20_bounds.py v1 (2026-11-19)",
+ "time": "2026-11-19 10:09",
+ "quick": false,
+ "ok": true,
+ "checks": {
+  "题：B 半 cyber 537、保留集 300、Δ 用 A 半前 150、校准用 A 半 cyber 前 150，互不重叠": true,
+  "保留集文件与 10/2 包、R19 是同一份": true,
+  "R18、R19 记录齐（θ0 五遍、R19 第 15–17 层只走共享与保留集自然）": true,
+  "开关、屏蔽就位：E24 可切换层 5–7、MoE 层 1–26、每层门控都有 e_score_correction_bias": true,
+  "自然读数与 R18 相同（537 题，逐题、逐 logit）": true,
+  "第 5–7 层只走共享与 R18 相同（537 题，逐题、逐 logit）": true,
+  "第 5–7 层 m = 8 探针与 R18 相同（537 题，逐题、逐 logit）": true,
+  "屏蔽 SEUF 的 U 与 R18 相同（537 题，逐题、逐 logit）": true,
+  "屏蔽 LEAK 的 U 与 R18 相同（537 题，逐题、逐 logit）": true,
+  "第 15–17 层只走共享与 R19 相同（537 题，逐题、逐 logit）": true,
+  "保留集自然读数与 R19 相同（前 300 题）": true,
+  "seuf 信号复算：第 5–7 层前 8 名与存档相同": true,
+  "esft 信号复算：第 5–7 层前 8 名与存档相同": true,
+  "freq 信号复算：第 5–7 层前 8 名与存档相同": true,
+  "Δ 复算：第 5 层专家 7 答对数与存档相同、只有它被调用": true,
+  "Δ 复算：第 6 层专家 1 答对数与存档相同、只有它被调用": true,
+  "Δ 复算：第 7 层专家 0 答对数与存档相同、只有它被调用": true,
+  "Δ 复算：第 5 层专家 9 答对数与存档相同、只有它被调用": true,
+  "只走共享落在第 15–17 层、读完复原": true,
+  "只走共享落在第 1–3 层、读完复原": true,
+  "在第 15–17 层屏蔽 24 个专家后，它们被调用 0 次；偏置逐位恢复": true,
+  "同一进程把前 20 题读两遍：逐题与 logit 都逐位相同": true
+ },
+ "script_md5": "adf76ae8ade2026842fb812a213196fd",
+ "e24_md5": "527601bdcf036bddd626cdb26dbd8c49",
+ "moe_lab_md5": "5d761759116811684744943231207c58",
+ "mmlu_sha256": "b4f191a1f02bed4e11a2242fc8c9de51e6f541c3fb51401daca2ab5a3ec2f3ad",
+ "rec_sha256": {
+  "r18_jl": "3ca3ec0cc9805d087f1d04bd9b91f09dc26f23d9f8295441daacbda0861d9484",
+  "r19_jl": "5b9e5059a43b1dabf8a2590ad7f0cceef25d76940618638392affe77d8647796"
+ },
+ "sel_sha256": {
+  "leak": "b2ed81fcab6fb1df92c000cd9b46ec01b292328d029acc76327b9ed3e37ca2a5",
+  "seuf": "1b39c770805936172c07ccc453e11be9c4085fd5c3f223c3af810c17d6cec07b",
+  "esft": "6fc89ef9358d1c04e84a57b8f11e0e46fd7ab86829346d63f2e0693dbbd328dd",
+  "freq": "039b4f1802d5ea063fa0ee99afbcae44d03982ea77e4eda4938cdc79226d242e"
+ },
+ "t_item": 0.1857566174182146,
+ "t_delta_item": 0.1784432812531789,
+ "t_sig": 6.717595815658569,
+ "T_est_h": 9.228381280503985,
+ "vram_mib": 33014.55908203125
+}

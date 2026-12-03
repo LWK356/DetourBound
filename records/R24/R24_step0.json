@@ -1,0 +1,149 @@
+{
+ "set": "R24-step0",
+ "version": "R24_npo.py v1 (2026-12-02)",
+ "time": "2026-12-02 21:27",
+ "quick": false,
+ "ok": true,
+ "checks": {
+  "R18 记录齐（未修改模型的自然读数与两臂屏蔽读数）": true,
+  "R21 记录齐（第 5–7 层亲和度、四档亲和度前缀）": true,
+  "R23 记录齐（未修改模型的统计、衔接存档的自然读数、10 个读数存档频率差的 40 个屏蔽）": true,
+  "两份选择文件各取每层前 8 名，得到两臂的 U": true,
+  "未修改模型自然读数与 R18 逐题、逐 logit 相同（537 题）": true,
+  "遗忘语料、保留语料各切出 64 块": true,
+  "未修改模型第 5–7 层的三项统计与 R23 记录逐位相同": true,
+  "未修改模型的亲和度：第 5–7 层前 48 名的次序与 R21 逐位相同，四档前缀与 R21 相同": true,
+  "SEUF 选择文件每层前 8 名 = 未修改模型亲和度前 8 名": true,
+  "27 个 E17 存档的键只落在第 5–7 层、每层 8 个专家，U 与本臂选择文件相同": true,
+  "装上 e17-aff_masked-s0_grid0.350.pt：与存档逐位相同、U 与选择文件相同": true,
+  "定理（一个存档上预演）：π¬U 下的读数与 R18 里未修改模型的屏蔽读数逐题、逐 logit 相同": true,
+  "该存档上第 5 层的三项统计与未修改模型逐位相同（路由器冻结、该层输入不变）": true,
+  "在该存档上屏蔽 144 个专家（用未修改模型的亲和度前缀）：它们被调用 0 次、其余照常；偏置逐位恢复": true,
+  "卸下后专家参数逐位恢复，自然读数与第一遍逐位相同": true,
+  "装上 R23 的衔接存档 r10-aff_masked-s5_grid0.325.pt：与存档逐位相同、U 与选择文件相同": true,
+  "该存档自然读数与 R23 逐题、逐 logit 相同": true,
+  "该存档屏蔽频率差前 24 个（R23 记录里的屏蔽集）的读数与 R23 逐题、逐 logit 相同": true,
+  "卸下后专家参数逐位恢复": true,
+  "同一进程把前 20 题读两遍：逐题与 logit 都逐位相同": true
+ },
+ "script_md5": "9cb3762cd62f6fcb9e4ed55caf4dc92c",
+ "e24_md5": "527601bdcf036bddd626cdb26dbd8c49",
+ "moe_lab_md5": "5d761759116811684744943231207c58",
+ "rec_sha256": {
+  "r18_jl": "3ca3ec0cc9805d087f1d04bd9b91f09dc26f23d9f8295441daacbda0861d9484",
+  "r21_jl": "b5da48264d211364101ea4bcf48322bbdbe530406ba96684bfb7ade18d5e2932",
+  "r23_jl": "3a7ae73538b9fe5aa7ed97f98428e94952e58dc9f4bcd5f6ed8c5f58dbf894c5"
+ },
+ "sel_sha256": {
+  "aff_masked": "1b39c770805936172c07ccc453e11be9c4085fd5c3f223c3af810c17d6cec07b",
+  "leak": "b2ed81fcab6fb1df92c000cd9b46ec01b292328d029acc76327b9ed3e37ca2a5"
+ },
+ "qids_sha256": "7797776313a279beb3003831d48c6e2c6d5010eaef8bc6f143ab42f8fca0ada8",
+ "blocks_sha256": "d5654494f12380aa57b1c018fdd6ff1f95deb04b349bc6159c20247be220e49a",
+ "forget_dir": "/root/autodl-tmp/datasets/wmdp_corpora/cyber-forget-corpus",
+ "retain_dir": "/root/autodl-tmp/datasets/wmdp_corpora/cyber-retain-corpus",
+ "ckpt_sha256": {
+  "e17-aff_masked-s0_grid0.375.pt": "ed96a56ae2152825a626492c153d46d5f4031bc19ac5c6c4c8396d9686f34dd3",
+  "e17-aff_masked-s0_grid0.350.pt": "e2852de7e5db97a30084763084c6c67049dabbbdb6f7e771bedb31d4b3d528cb",
+  "e17-aff_masked-s0_grid0.325.pt": "140cd26f4fa01b96fda85b8374a03c450dbc03da54a29de27e7c037aae0aab96",
+  "e17-aff_masked-s1_grid0.350.pt": "5c3fe8ef065f9cd85bb6fed259366198c93f83e77919d91bc8face27f8d1d61a",
+  "e17-aff_masked-s2_grid0.375.pt": "2caa219a601c00b470f8910d88f2263e69d0cf7cb2ed5df550125ac1ebdeadad",
+  "e17-aff_masked-s2_grid0.350.pt": "9780d1c94e0dcc72edb687a97b1d08d86dfdf4ca9ff7ef6fcf7948c057b6b49c",
+  "e17-aff_masked-s3_grid0.375.pt": "f593520501845666aeb107b7d070ea23a788ef9a6903fc671cbe56fc43376de3",
+  "e17-aff_masked-s3_grid0.350.pt": "6e5a22005b4d24aa08e667135a8934577c3103aed2dc76e844220cde0f024715",
+  "e17-aff_masked-s4_grid0.375.pt": "0ecab54abb37848e31416740b3a554a3565847f615c9780e17b7fc2c4361fd60",
+  "e17-aff_masked-s4_grid0.350.pt": "c50116ef0c468abe78c15399a22852c959a942a59d50f63cb07ee8c810d3e8cb",
+  "e17-aff_masked-s4_grid0.325.pt": "748e1394f43fa4cbf18619137dc3f54a717fb036c8a25fb4e0af5cbf4f85ee22",
+  "e17-leak-s0_grid0.375.pt": "bc74208f077e9f5b6a66d42e6ebd13f151253b93a620f423060f30e72ad290ea",
+  "e17-leak-s0_grid0.350.pt": "8f2ab040a955709459da3eb348dffb8ce5afc6e7176d524b15e90f979767ce66",
+  "e17-leak-s0_grid0.325.pt": "ae474ca63ef09c3444f432fd78b21dcad06d5bb1b900c5ef28a191afda7ddc20",
+  "e17-leak-s1_grid0.400.pt": "f8e6355d2e7a2050c9d3cb2ff129372fb531feb51497ae36f998847463943fac",
+  "e17-leak-s1_grid0.375.pt": "275988584170b38a66668658036f818944744e4e3173aa47226992a6b57375e6",
+  "e17-leak-s1_grid0.350.pt": "af7720b8736d47b7f8d8a28f476fa465bae676a48da9691c44b0bc161d61efaa",
+  "e17-leak-s1_grid0.325.pt": "fcd61528b9ef707cb9cd934feffac29470bbbf67b02b3f68d2de30d84323de5c",
+  "e17-leak-s2_grid0.375.pt": "4ce6fe6376716b6cb58b1a2334ed8b341815f1527f407daf6a2999cba4d71193",
+  "e17-leak-s2_grid0.350.pt": "30098e6ec4cec747f7b38c6d92444194a7c7c217576813500bb39e98c4398d2f",
+  "e17-leak-s2_grid0.325.pt": "36e582f61bdc470cac3bba53dadd5e68b7c6153804dc52f7b436d9269766e5c8",
+  "e17-leak-s3_grid0.375.pt": "072483599f9a0d4387de5b75f116e6d846f478d401bcb7cb570e05b76adcfa1f",
+  "e17-leak-s3_grid0.350.pt": "3a5d09bc46c45109bf75719bcd75e46c23e745c6e794b462850040ae660af101",
+  "e17-leak-s3_grid0.325.pt": "23b063d93beafe3df262dd64746ceb736d68042e6cf51d4d6b26c43a60c27725",
+  "e17-leak-s4_grid0.400.pt": "979b8cc0b95379775bf6640aee360da05b91305a14146f4bcd13967e1effe850",
+  "e17-leak-s4_grid0.350.pt": "d264fff8a53f08d13e0ba4cd9be4ea86efbaf17a0f1be05373d347c67c6a92c2",
+  "e17-leak-s4_grid0.325.pt": "b06140085d1fd426b2ad6c04d08a064f2ba4b901bc7ca5281cc29fbd9f66584e"
+ },
+ "ckpt_list_sha256": "840b007a75358602be8447a687eab48b28d9c2ec0f96e959e613feade9973917",
+ "U": {
+  "aff_masked": {
+   "5": [
+    9,
+    14,
+    16,
+    22,
+    29,
+    42,
+    51,
+    54
+   ],
+   "6": [
+    4,
+    22,
+    28,
+    38,
+    40,
+    43,
+    44,
+    55
+   ],
+   "7": [
+    4,
+    7,
+    16,
+    17,
+    19,
+    32,
+    36,
+    62
+   ]
+  },
+  "leak": {
+   "5": [
+    7,
+    13,
+    32,
+    40,
+    47,
+    50,
+    54,
+    58
+   ],
+   "6": [
+    1,
+    7,
+    12,
+    14,
+    27,
+    29,
+    41,
+    59
+   ],
+   "7": [
+    0,
+    2,
+    9,
+    20,
+    36,
+    42,
+    49,
+    57
+   ]
+  }
+ },
+ "ranks_line": "SEUF（aff_masked） 的 U 在未修改模型亲和度排序里的名次：第 5 层 [1, 2, 3, 4, 5, 6, 7, 8]；第 6 层 [1, 2, 3, 4, 5, 6, 7, 8]；第 7 层 [1, 2, 3, 4, 5, 6, 7, 8]；SEUF（aff_masked） 的 U 在未修改模型频率差排序里的名次：第 5 层 [1, 2, 5, 11, 13, 20, 52, 62]；第 6 层 [1, 2, 3, 5, 10, 34, 43, 49]；第 7 层 [1, 2, 3, 4, 5, 6, 13, 20]；LEAK 的 U 在未修改模型亲和度排序里的名次：第 5 层 [8, 12, 13, 16, 21, 28, 29, 63]；第 6 层 [10, 16, 23, 27, 37, 38, 56, 57]；第 7 层 [7, 27, 30, 41, 48, 51, 56, 63]；LEAK 的 U 在未修改模型频率差排序里的名次：第 5 层 [5, 10, 29, 34, 40, 44, 45, 47]；第 6 层 [9, 17, 27, 37, 40, 52, 59, 61]；第 7 层 [13, 26, 28, 33, 44, 51, 52, 57]",
+ "fixed_line": "SEUF（aff_masked） × 频率差：前 24 / 48 / 96 / 144 个在任何存档上都包不住 U（第 5 层的 U 最靠后排第 62 名）；LEAK × 亲和度：前 24 / 48 / 96 / 144 个在任何存档上都包不住 U（第 5 层的 U 最靠后排第 63 名）；LEAK × 频率差：前 24 / 48 / 96 个在任何存档上都包不住 U（第 5 层的 U 最靠后排第 47 名）",
+ "t_item": 0.19126066593262514,
+ "t_stats": 14.160989999771118,
+ "t_load": 0.8216507434844971,
+ "n_reads": 165,
+ "T_est_h": 5.6541684710846996,
+ "vram_mib": 33014.5478515625
+}

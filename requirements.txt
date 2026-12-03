@@ -1,0 +1,8 @@
+# Versions are not pinned: the reported runs predate this listing and the scripts
+# check the transformers version where the MoE forward path depends on it.
+torch
+transformers
+datasets
+numpy
+pandas
+matplotlib
